@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    environment:
+      POSTGRES_DB: qixapay_core_banking
+      POSTGRES_USER: ${DB_USERNAME:?DB_USERNAME is not set}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is not set}
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      # Creates the extra databases (e.g. qixapay_chain_gateway) on first start
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  core-banking:
+    image: core-banking-engine
+    build:
+      context: core-banking-engine
+    ports:
+      - "8761:8761"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/qixapay_core_banking
+      DB_USERNAME: ${DB_USERNAME:?DB_USERNAME is not set}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is not set}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  chain-gateway:
+    image: chain-gateway-engine
+    build:
+      context: chain-gateway-engine
+    environment:
+      DATABASE_DSN: postgres://${DB_USERNAME:?DB_USERNAME is not set}:${DB_PASSWORD:?DB_PASSWORD is not set}@postgres:5432/qixapay_chain_gateway?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
