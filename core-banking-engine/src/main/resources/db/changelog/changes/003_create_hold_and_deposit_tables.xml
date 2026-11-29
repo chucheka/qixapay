@@ -1,0 +1,255 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="chikeucheka (generated)" id="1795299616382-1">
+        <createTable tableName="deposit_addresses">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="deposit_addressesPK"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_updated_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="address" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="chain_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="derivation_index" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="account_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="org_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-2">
+        <createTable tableName="deposit_credits">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="deposit_creditsPK"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_updated_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="block_hash" type="BYTEA">
+                <constraints nullable="false"/>
+            </column>
+            <column name="block_number" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="credited_at" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="finality_at_credit" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reversed_at" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+            <column name="state" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="credit_entry_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deposit_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reversal_entry_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-3">
+        <createTable tableName="deposits">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="depositsPK"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_updated_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="numeric(78, 0)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="chain_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="first_seen_at" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="from_addr" type="BYTEA">
+                <constraints nullable="false"/>
+            </column>
+            <column name="log_index" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="state" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="token" type="BYTEA">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tx_hash" type="BYTEA">
+                <constraints nullable="false"/>
+            </column>
+            <column name="account_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-4">
+        <createTable tableName="holds">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="holdsPK"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_updated_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="numeric(38, 0)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="asset" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="captured_amount" type="numeric(38, 0)"/>
+            <column name="expires_at" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+            <column name="purpose" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reference" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reference_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="resolved_at" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+            <column name="state" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="account_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="org_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="place_entry_id" type="BIGINT"/>
+            <column name="resolve_entry_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-5">
+        <createTable tableName="payout_orders">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="payout_ordersPK"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_updated_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="numeric(38, 0)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="chain_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="max_network_fee" type="numeric(38, 0)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="network_fee_paid" type="numeric(38, 0)"/>
+            <column name="platform_fee" type="numeric(38, 0)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="purpose" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reference" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="state" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="to_address" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="token_symbol" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tx_hash" type="VARCHAR(255)"/>
+            <column name="account_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="hold_id" type="BIGINT"/>
+            <column name="org_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-6">
+        <addUniqueConstraint columnNames="chain_id, address" constraintName="uk_deposit_addresses_chain_address" tableName="deposit_addresses"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-7">
+        <addUniqueConstraint columnNames="deposit_id, block_hash" constraintName="uk_deposit_credits_deposit_block" tableName="deposit_credits"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-8">
+        <addUniqueConstraint columnNames="chain_id, tx_hash, log_index" constraintName="uk_deposits_chain_tx_log" tableName="deposits"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-9">
+        <addUniqueConstraint columnNames="reference" constraintName="uk_holds_reference" tableName="holds"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-10">
+        <addUniqueConstraint columnNames="reference" constraintName="uk_payout_orders_reference" tableName="payout_orders"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-11">
+        <addForeignKeyConstraint baseColumnNames="org_id" baseTableName="deposit_addresses" constraintName="FK34694ubywrreeos51ivrirmui" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="organizations" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-12">
+        <addForeignKeyConstraint baseColumnNames="account_id" baseTableName="payout_orders" constraintName="FK5n5heacd57aknt4ls6uo7qfsm" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="accounts" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-13">
+        <addForeignKeyConstraint baseColumnNames="hold_id" baseTableName="payout_orders" constraintName="FK7rc70kswm46fsje5a50309ovv" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="holds" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-14">
+        <addForeignKeyConstraint baseColumnNames="deposit_id" baseTableName="deposit_credits" constraintName="FK9der89u7ks83domjuhxbpyu7b" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="deposits" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-15">
+        <addForeignKeyConstraint baseColumnNames="org_id" baseTableName="payout_orders" constraintName="FKacq123n3h1kg638mp9f8nvtj8" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="organizations" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-16">
+        <addForeignKeyConstraint baseColumnNames="reversal_entry_id" baseTableName="deposit_credits" constraintName="FKb4arnj98f2n26dctkbvclegyu" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="journal_entries" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-17">
+        <addForeignKeyConstraint baseColumnNames="resolve_entry_id" baseTableName="holds" constraintName="FKd1lvw4bw4i6ef913mdehmu8d1" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="journal_entries" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-18">
+        <addForeignKeyConstraint baseColumnNames="org_id" baseTableName="holds" constraintName="FKld9p5orb4ig7s0c34qyen4ujg" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="organizations" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-19">
+        <addForeignKeyConstraint baseColumnNames="account_id" baseTableName="deposit_addresses" constraintName="FKlj7r3jsu46ad0v2wqojlqrqvn" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="accounts" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-20">
+        <addForeignKeyConstraint baseColumnNames="credit_entry_id" baseTableName="deposit_credits" constraintName="FKm65nsete610hlm6i2tkrnp9si" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="journal_entries" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-21">
+        <addForeignKeyConstraint baseColumnNames="account_id" baseTableName="deposits" constraintName="FKojapafuqdtuxyot6tw6311ggu" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="accounts" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-22">
+        <addForeignKeyConstraint baseColumnNames="place_entry_id" baseTableName="holds" constraintName="FKphmli6prvfsvjwmyviio0d73y" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="journal_entries" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795299616382-23">
+        <addForeignKeyConstraint baseColumnNames="account_id" baseTableName="holds" constraintName="FKrhxktobeorcjxsmjpcj45um98" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="accounts" validate="true"/>
+    </changeSet>
+</databaseChangeLog>

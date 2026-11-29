@@ -1,0 +1,221 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="chikeucheka (generated)" id="1795294224570-1">
+        <createTable tableName="accounts">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="accountsPK"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_updated_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="asset" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="code" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="normal_side" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="organizational_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-2">
+        <createTable tableName="journal_entries">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="journal_entriesPK"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_updated_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="correlation_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="reference" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="SMALLINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reversal_of" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-3">
+        <createTable tableName="kyc_cases">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="kyc_casesPK"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_updated_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="decided_at" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+            <column name="decision_note" type="TEXT"/>
+            <column name="status" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tier_requested" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="organization_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-4">
+        <createTable tableName="ledger_lines">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="ledger_linesPK"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_updated_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="numeric(38, 0)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="asset" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="direction" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="account_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="entry_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-5">
+        <createTable tableName="organizations">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="organizationsPK"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_updated_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="country" type="CHAR(2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="kyc_tier" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="legal_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-6">
+        <createTable tableName="tier_limits">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="tier_limitsPK"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_updated_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="daily_limit" type="numeric(38, 0)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="monthly_limit" type="numeric(38, 0)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="per_tx_limit" type="numeric(38, 0)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tier" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-7">
+        <createTable tableName="users">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="usersPK"/>
+            </column>
+            <column name="created_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_updated_on" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="first_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="organization_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-8">
+        <addUniqueConstraint columnNames="code" constraintName="UC_ACCOUNTSCODE_COL" tableName="accounts"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-9">
+        <addUniqueConstraint columnNames="reference" constraintName="UC_JOURNAL_ENTRIESREFERENCE_COL" tableName="journal_entries"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-10">
+        <addUniqueConstraint columnNames="email" constraintName="UC_USERSEMAIL_COL" tableName="users"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-11">
+        <addForeignKeyConstraint baseColumnNames="account_id" baseTableName="ledger_lines" constraintName="FKfihqirybah21c8gkfc4uy1csw" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="accounts" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-12">
+        <addForeignKeyConstraint baseColumnNames="entry_id" baseTableName="ledger_lines" constraintName="FKnqp6me13kioicka8imdt36vap" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="journal_entries" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-13">
+        <addForeignKeyConstraint baseColumnNames="reversal_of" baseTableName="journal_entries" constraintName="FKp23wsw08x7btskq71h4bhjclb" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="journal_entries" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-14">
+        <addForeignKeyConstraint baseColumnNames="organization_id" baseTableName="users" constraintName="FKqpugllwvyv37klq7ft9m8aqxk" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="organizations" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-15">
+        <addForeignKeyConstraint baseColumnNames="organizational_id" baseTableName="accounts" constraintName="FKse0efpgf96vedtspgitie2s7l" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="organizations" validate="true"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795294224570-16">
+        <addForeignKeyConstraint baseColumnNames="organization_id" baseTableName="kyc_cases" constraintName="FKsfm4tyes6w6q32pi2gxd210eo" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="organizations" validate="true"/>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,33 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="chikeucheka (generated)" id="1795328258837-1">
+        <addColumn tableName="assets">
+            <column name="is_active" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795328258837-2">
+        <addColumn tableName="assets">
+            <column name="numeric_code" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795328258837-3">
+        <addColumn tableName="assets">
+            <column name="symbol" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795328258837-4">
+        <dropUniqueConstraint constraintName="uk_deposit_addresses_chain_address" tableName="deposit_addresses"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795328258837-5">
+        <dropUniqueConstraint constraintName="uk_deposit_credits_deposit_block" tableName="deposit_credits"/>
+    </changeSet>
+    <changeSet author="chikeucheka (generated)" id="1795328258837-6">
+        <dropUniqueConstraint constraintName="uk_deposits_chain_tx_log" tableName="deposits"/>
+    </changeSet>
+</databaseChangeLog>
